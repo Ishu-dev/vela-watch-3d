@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELA 01</title>
+<meta name="description" content="VELA 01 is a fictional rugged chronograph, 500 pieces, shown as a live 3D model. Design practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200;400&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Hallmark · shape: Scroll Story, kept from the page, the 3D timeline sets each panel's side · genre: atmospheric · theme: Darkroom (deal 3/3, seed limited-run-rugged-chronograph-ce59·783809ae·2026-11-05·r0) · redesign: full
+ * hero: Poster, swapped from the draw's Corridor, the watch needs the centre and the name parts around it · nav: slab · footer: mast · imagery: the product · signature: the live 3D watch between hairline capitals, its hands on your time · darkroom: amber · job: buy
+ * axes: dark/display-condensed/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, the side ticks and clock stay because a script drives them */
+/* Hallmark · dropped the blurred mesh colours, the glass, the pulsing hotspot ring and the arrows on buttons · the Darkroom theme refuses bloom and glow, and 63 names the arrows */
+/* Hallmark · reworded "01 · The case" to "The case", likewise the back, after dark and inside; "First batch · 500 pieces" to "First batch, 500 pieces"; the price line split in two · 63 names the dots */
+/* Hallmark · waive 77 · each sheet is 38% wide beside the fixed 3D watch · the watch fills the other side of every panel, so the sheet is half of one composition */
+/* Hallmark · answered F4 · the Set the time button only fills while the crown is pulled, a selected state rather than a second primary */
+/* Hallmark · answered F6 · these spec figures never stack in a column, and tabular digits gape in this extra-condensed face */
+/* Hallmark · hero-review: in-thread · 1 finding · 1 resolved */
+/* Hallmark · finish-review: in-thread · 3 findings · 3 resolved · gap: the old lume word glowed green and now reads plain */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root { --text-name: clamp(9rem, 26vw, 24rem); --text-figure: clamp(3.5rem, 5vw, 5rem); --sw-0: oklch(93% 0.002 270); --sw-1: oklch(73% 0.08 80); --sw-2: oklch(58% 0.1 160); --sw-3: oklch(52% 0.18 28); }
+html { scroll-behavior: auto; }
+.mesh { display: none; }
+canvas#gl { position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 1; outline: none; }
+#poster { display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(60%, 520px); height: auto; z-index: 1; mask-image: radial-gradient(closest-side, var(--color-ink) 70%, transparent); }
+.no-gl #poster { display: block; }
+.no-gl .loading { top: auto; bottom: var(--space-md); transform: translateX(-50%); text-align: center; }
+.no-gl canvas#gl, .no-gl .hs-layer, .no-gl #setbtn { display: none; }
+.loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: var(--z-raised); font-size: var(--text-sm); color: var(--color-muted); transition: opacity var(--dur-long) var(--ease-out); }
+.loading b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.loading.done { opacity: 0; pointer-events: none; }
+
+/* slab */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-sticky-nav); display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; padding-inline: var(--gutter); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav b { margin-right: auto; font: 400 var(--text-xl)/1 var(--font-display); text-transform: uppercase; }
+.nav a.l { color: var(--color-ink-2); font-size: var(--text-sm); text-decoration-color: var(--color-rule); text-underline-offset: 0.3em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.nav a.l:hover { text-decoration-color: var(--color-accent); }
+
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: 0; background: transparent; color: var(--color-ink); font: 400 var(--text-lg)/1 var(--font-display); text-transform: uppercase; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-paper-3); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-ink); border-color: var(--color-ink); }
+.btn.ghost.on { background: var(--color-accent-deep); border-color: var(--color-accent-deep); color: var(--color-ink); }
+
+.hud { position: fixed; right: var(--space-lg); top: 50%; transform: translateY(-50%); z-index: var(--z-raised); display: grid; gap: var(--space-xs); }
+.hud span { display: block; width: var(--space-md); height: 1px; background: var(--color-muted); transform-origin: right; transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.hud span.on { background: var(--color-accent); transform: scaleX(1.75); }
+.clock { position: fixed; left: var(--gutter); bottom: var(--space-md); z-index: var(--z-raised); font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+main { position: relative; z-index: 2; pointer-events: none; }
+main a, main button { pointer-events: auto; }
+.panel { display: flex; align-items: center; min-height: 100dvh; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.panel.right { justify-content: flex-end; }
+
+/* hero */
+.hero { flex-direction: column; justify-content: space-between; align-items: stretch; padding-block: var(--space-3xl) var(--space-3xl); }
+.hero h1 { display: flex; justify-content: space-between; max-width: none; font-size: var(--text-name); font-weight: var(--display-weight); line-height: 1; text-transform: uppercase; }
+.hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-xl); }
+.hero-foot p { max-width: 28ch; font-size: var(--text-lg); font-weight: 300; line-height: 1.45; color: var(--color-ink); }
+.hero-act { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-sm); }
+.scroll-hint { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* sheets */
+.copy, .order { position: relative; isolation: isolate; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); padding: var(--space-xl); }
+.copy { width: min(100%, 31rem); }
+.order { width: min(100%, 40rem); }
+.copy::after, .order::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--grain); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 200px 200px; }
+h2 { font-weight: var(--display-weight); text-transform: uppercase; line-height: 1.02; }
+.copy h2 { font-size: var(--text-section); }
+.copy p { margin-top: var(--space-md); color: var(--color-ink-2); font-size: 1.0625rem; line-height: 1.6; }
+.label { display: block; margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.spec { display: flex; margin-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-md); }
+.spec div { flex: 1; padding-inline: var(--space-md); border-left: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+.spec div:first-child { padding-left: 0; border-left: 0; }
+.spec strong { display: block; font: var(--display-weight) var(--text-figure)/1 var(--font-display); color: var(--color-ink); }
+
+/* the offer */
+.order h2 { font-size: var(--text-display); }
+.price { margin-top: var(--space-lg); font: var(--display-weight) var(--text-figure)/1 var(--font-display); }
+.price small { display: block; margin-top: var(--space-xs); font: 400 var(--text-md)/1.4 var(--font-body); color: var(--color-ink-2); }
+.swatches { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-block: var(--space-lg); }
+.sw { width: 44px; height: 44px; padding: 0; border: var(--rule-hair) solid var(--color-rule); border-radius: 0; background: var(--c); cursor: pointer; transition: border-color var(--dur-short) var(--ease-out); }
+.sw:hover { border-color: var(--color-ink); }
+.sw:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.sw.on { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+#swname { margin-left: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.cta-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.set-hint { min-height: 1lh; margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.set-hint.on { opacity: 1; }
+body.setting canvas#gl { cursor: grab; touch-action: none; }
+
+/* hotspots */
+.hs-layer { position: fixed; inset: 0; z-index: var(--z-raised); pointer-events: none; opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.hs-layer.on { opacity: 1; }
+.hs { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--color-ink); font: inherit; pointer-events: auto; cursor: pointer; }
+.hs-layer:not(.on) .hs { display: none; }
+.hs:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.hs i { position: absolute; left: 15px; top: 15px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); }
+.hs.open i { background: var(--color-ink); }
+.hs-card { position: absolute; left: 44px; top: 0; width: 14rem; padding: var(--space-sm) var(--space-md); background: var(--color-paper-3); border: var(--rule-hair) solid var(--color-rule); text-align: left; font-size: var(--text-sm); line-height: 1.45; color: var(--color-ink-2); opacity: 0; pointer-events: none; transition: opacity var(--dur-short) var(--ease-out); }
+.hs-card b { display: block; margin-bottom: var(--space-2xs); font: 400 var(--text-lg)/1 var(--font-display); text-transform: uppercase; color: var(--color-ink); }
+.hs.open .hs-card { opacity: 1; }
+
+/* mast */
+footer { position: relative; z-index: 2; background: var(--color-paper); border-top: var(--rule-hair) solid var(--color-rule); padding: var(--space-xl) var(--gutter) var(--space-2xl); color: var(--color-muted); font-size: var(--text-sm); }
+.mast { display: block; font: var(--display-weight) clamp(5rem, 16vw, 14rem)/1 var(--font-display); text-transform: uppercase; color: var(--color-ink); }
+.foot-row { display: flex; justify-content: space-between; gap: var(--space-xl); margin-top: var(--space-md); }
+.foot-row span:first-child { max-width: 70ch; }
+
+/* the one reveal */
+.js .rv { opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
+.js .rv.in { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transition: none; } }
+
+@media (max-width: 60rem) {
+  .nav a.l { display: none; }
+  .hud, .clock { display: none; }
+  .panel, .panel.right { justify-content: center; align-items: flex-end; padding-block-end: var(--space-2xl); }
+  .panel.hero { justify-content: space-between; align-items: stretch; padding-block: var(--space-3xl) var(--space-lg); }
+  .hero h1 { font-size: clamp(6rem, 34vw, 12rem); }
+  .hero-foot { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+  .hero-act { align-items: flex-start; }
+  .copy, .order { width: 100%; padding: var(--space-lg); }
+  .foot-row { flex-direction: column; gap: var(--space-xs); }
+  .hs-card { width: 10rem; }
+}
+</style>
+</head>
+<body>
+<div class="mesh"><i></i><i></i><i></i></div>
+<canvas id="gl" aria-label="VELA 01 chronograph, a live 3D model that turns as you scroll"></canvas>
+<img id="poster" src="../assets/poster.webp" alt="VELA 01 chronograph, white case, black world-time dial" width="580" height="640">
+<div id="loading" class="loading">Loading watch <b>0%</b></div>
+
+<nav class="nav" aria-label="Main"><b>VELA</b><a class="l" href="#case">Case</a><a class="l" href="#back">Back</a><a class="l" href="#lume">Lume</a><a class="l" href="#inside">Inside</a><a class="btn" href="#order">Reserve</a></nav>
+<div class="hud" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+<div id="hs" class="hs-layer"></div>
+<div class="clock" id="clk">--:--:-- IST</div>
+
+<main>
+  <section class="panel hero" id="top">
+    <h1 class="disp"><span>VELA</span><span>01</span></h1>
+    <div class="hero-foot">
+      <p class="rv">A rugged chronograph for people who check the time more than their phone. The hands on this page show the time where you are, right now.</p>
+      <div class="hero-act">
+        <a class="btn btn--primary" href="#order">Reserve one</a>
+        <span class="scroll-hint">Scroll to turn it over</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel right" id="case">
+    <div class="copy rv">
+      <h2 class="disp">Built for knocks a desk watch never takes.</h2>
+      <p>A steel-capped bezel over a resin core, four guarded pushers, and a carbon-fibre band that flexes instead of cracking.</p>
+      <div class="spec"><div><strong>52</strong>mm wide</div><div><strong>16</strong>mm thick</div><div><strong>200</strong>m water</div></div>
+      <span class="label">The case</span>
+    </div>
+  </section>
+
+  <section class="panel" id="back">
+    <div class="copy rv">
+      <h2 class="disp">Numbered on the back. One of 500.</h2>
+      <p>Each caseback is laser-engraved with its serial number. The band closes on a steel clasp you can resize without tools.</p>
+      <div class="spec"><div><strong>500</strong>pieces</div><div><strong>0</strong>tools to resize</div></div>
+      <span class="label">The back</span>
+    </div>
+  </section>
+
+  <section class="panel right" id="lume">
+    <div class="copy rv">
+      <h2 class="disp">Lume that outlasts the night shift.</h2>
+      <p>Every index and both hands carry thick Grade A lume. Charge it for ten minutes under a lamp and it reads clearly for eight hours.</p>
+      <span class="label">After dark</span>
+    </div>
+  </section>
+
+  <section class="panel" id="inside">
+    <div class="copy rv">
+      <h2 class="disp">Five layers. Tap each one.</h2>
+      <p>Scrolling pulled the watch apart, from the crystal down to the engraved caseback. Tap a glowing dot to read what that layer does.</p>
+      <span class="label">Inside</span>
+    </div>
+  </section>
+
+  <section class="panel center" id="order">
+    <div class="order rv">
+      <h2 class="disp">Yours from<br>March 2027.</h2>
+      <span class="label">First batch, 500 pieces</span>
+      <div class="price">₹ 48,000<small>₹ 5,000 to reserve</small></div>
+      <div class="swatches"><button class="sw on" data-v="0" data-name="Surgical White" style="--c:var(--sw-0)" aria-label="Surgical White"></button><button class="sw" data-v="1" data-name="Midnight Gold" style="--c:var(--sw-1)" aria-label="Midnight Gold"></button><button class="sw" data-v="2" data-name="Field Green" style="--c:var(--sw-2)" aria-label="Field Green"></button><button class="sw" data-v="3" data-name="Signal Red" style="--c:var(--sw-3)" aria-label="Signal Red"></button><span id="swname">Surgical White</span></div>
+      <div class="cta-row"><a class="btn btn--primary" href="#order">Reserve one</a><button class="btn ghost" id="setbtn" type="button">Set the time </button></div>
+      <p class="set-hint" id="sethint">Crown pulled. Drag across the watch to turn the hands.</p>
+    </div>
+  </section>
+</main>
+<footer><span class="mast">VELA</span><div class="foot-row"><span>VELA Instruments is a fictional brand, made for design practice. Watch model: “Chronograph Watch” by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0, rebranded.</span><span>three.js + GSAP</span></div></footer>
+
+<script>
+(function(){var L=function(t){var b=document.querySelector('#loading b');if(b)b.textContent=t};
+L('js ok');window.__L=L;
+window.addEventListener('error',function(e){L('ERR '+(e.message||(e.target&&(e.target.src||e.target.href))||'?')+' @'+(e.lineno||''))},true);
+window.addEventListener('unhandledrejection',function(e){L('REJ '+(e.reason&&e.reason.message||e.reason))});
+document.addEventListener('securitypolicyviolation',function(e){L('CSP '+e.violatedDirective+' '+(e.blockedURI||''))});
+})();
+</script>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+(function(){try{
+window.__L&&__L('libs '+[typeof gsap,typeof ScrollTrigger,typeof THREE,typeof (window.THREE&&THREE.GLTFLoader),typeof (window.THREE&&THREE.RoomEnvironment)].join(','));
+const {GLTFLoader,RoomEnvironment}=THREE;
+gsap.registerPlugin(ScrollTrigger);
+
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.physicallyCorrectLights=true;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.1,100);
+camera.position.set(0,0,7.2);
+const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(3,4,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0x88aaff,1.6);rim.position.set(-4,-2,-3);scene.add(rim);
+
+const rig=new THREE.Group(), watch=new THREE.Group();rig.add(watch);scene.add(rig);
+const isMobile=()=>innerWidth<821;
+function fit(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();rig.scale.setScalar(isMobile()?.46:1);ScrollTrigger.refresh()}
+addEventListener('resize',fit);fit();
+
+// VELA textures are baked into watch.glb; the dial texture doubles as the lume (emissive) map
+let faceMat=null;
+const hands={};
+function brand(root){
+  root.traverse(o=>{
+    if(!o.isMesh)return; const m=o.material;
+    if(m.name==='Watch Face'&&!m.userData.vela){m.emissiveMap=m.map;m.emissive=new THREE.Color(0x9bffc9);m.emissiveIntensity=0;m.needsUpdate=true;faceMat=m;m.userData.vela=1}
+  });
+}
+
+let gltfRef=null;
+const loaderEl=document.getElementById('loading');
+// Artifact sandbox: no data:/blob: fetches, so read the glTF JSON ourselves, decode the base64 buffer,
+// rebuild a GLB in memory and let images load through an image element (TextureLoader path) instead of fetch.
+async function loadWatch(onDone){
+  const res=await fetch('../assets/watch.json'); const total=+res.headers.get('content-length')||6.7e6;
+  const reader=res.body.getReader(); const chunks=[]; let got=0;
+  for(;;){const {done,value}=await reader.read(); if(done)break; chunks.push(value); got+=value.length; loaderEl&&(loaderEl.querySelector('b').textContent=Math.min(99,Math.round(got/total*100))+'%')}
+  const json=JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
+  const b64=json.buffers[0].uri.split(',')[1]; delete json.buffers[0].uri;
+  const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  let js=new TextEncoder().encode(JSON.stringify(json)); const pad=(4-js.length%4)%4;
+  if(pad){const t=new Uint8Array(js.length+pad);t.set(js);t.fill(32,js.length);js=t}
+  const binPad=(4-bin.length%4)%4, total2=12+8+js.length+8+bin.length+binPad;
+  const glb=new ArrayBuffer(total2), dv=new DataView(glb), u8=new Uint8Array(glb);
+  dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,total2,true);
+  dv.setUint32(12,js.length,true);dv.setUint32(16,0x4E4F534A,true);u8.set(js,20);
+  const o=20+js.length; dv.setUint32(o,bin.length+binPad,true);dv.setUint32(o+4,0x004E4942,true);u8.set(bin,o+8);
+  const cib=window.createImageBitmap; window.createImageBitmap=undefined;
+  new GLTFLoader().parse(glb,'',g=>{window.createImageBitmap=cib;onDone(g)},e=>{window.createImageBitmap=cib;console.error(e);loaderEl.querySelector('b').textContent='failed'});
+}
+loadWatch(gltf=>{
+  gltfRef=gltf; const model=gltf.scene;
+  brand(model);
+  ['Hand Hours','Hand Minutes','Hand Seconds'].forEach(n=>hands[n]=model.getObjectByName(n.replace(/ /g,'_')));
+  const bezel=model.getObjectByName('Bezel_Frame');
+  const box=new THREE.Box3().setFromObject(bezel), size=box.getSize(new THREE.Vector3()), c=box.getCenter(new THREE.Vector3());
+  const s=2.15/Math.max(size.x,size.y);
+  model.scale.setScalar(s); model.position.set(-c.x*s,-c.y*s,-c.z*s);
+  watch.add(model);
+  setupExplode(model);
+  selectVariant(0);
+  loaderEl&&loaderEl.classList.add('done');
+  gsap.from(watch.scale,{x:.6,y:.6,z:.6,duration:1.6,ease:'expo.out'});
+}).catch(()=>{document.body.classList.add('no-gl');loaderEl.querySelector('b').textContent='3D needs a local server. Showing a photo.'});
+
+
+// Exploded view: parts slide apart along the dial axis (model units), with tappable callouts
+const parts=[], spots=[];
+const SPOTS=[
+ ['Glass_Face',3.4,'Sapphire crystal','Domed, scratch-proof, anti-reflective on both sides.'],
+ ['Hands',2.4,'Lumed hands','Hour and minute hands carry the same lume as the dial.'],
+ ['Watch_Face',1.3,'World-time dial','Thirty city codes on the rim and a digital day-date window.'],
+ ['Bezel_Frame',0,'Steel-capped case','Four guarded pushers run the chronograph.'],
+ ['Backplate_Khronos',-1.9,'Engraved caseback','Serial number laser-cut. One of 500.'],
+];
+const OFF={Band_Carbon_Fiber:-3.2,Band_Plastic:-3.2,Clasp_DGG:-3.2,Button_Metal:0,Button_Plastic:0};
+function setupExplode(model){
+  const hs=document.getElementById('hs');
+  const saved=[watch.rotation.clone(),rig.rotation.clone()]; watch.rotation.set(0,0,0); rig.rotation.set(0,0,0); scene.updateMatrixWorld(true);
+  SPOTS.forEach(([name,off,t,txt])=>{
+    const o=model.getObjectByName(name); if(!o)return;
+    parts.push({o,z:o.position.z,off});
+    const box=new THREE.Box3().setFromObject(o), c=box.getCenter(new THREE.Vector3());
+    const local=model.worldToLocal(c.clone()), hi=model.worldToLocal(box.max.clone()), lo=model.worldToLocal(box.min.clone());
+    local.x+=Math.abs(hi.x-lo.x)*.42;
+    const el=document.createElement('button'); el.className='hs'; el.type='button';
+    el.innerHTML='<i></i><span class="hs-card"><b>'+t+'</b>'+txt+'</span>';
+    el.addEventListener('click',()=>{const open=!el.classList.contains('open');document.querySelectorAll('.hs').forEach(x=>x.classList.remove('open'));el.classList.toggle('open',open)});
+    el.addEventListener('mouseenter',()=>el.classList.add('open'));el.addEventListener('mouseleave',()=>el.classList.remove('open'));
+    hs.appendChild(el); spots.push({el,local,off,model});
+  });
+  Object.entries(OFF).forEach(([n,off])=>{const o=model.getObjectByName(n);if(o)parts.push({o,z:o.position.z,off})});
+  watch.rotation.copy(saved[0]); rig.rotation.copy(saved[1]);
+}
+const v3=new THREE.Vector3(), hsLayer=document.getElementById('hs');
+function applyExplode(){
+  const e=explode.v;
+  parts.forEach(p=>p.o.position.z=p.z+p.off*e);
+  hsLayer.classList.toggle('on',e>.75);
+  if(e<=.01)return;
+  spots.forEach(s=>{
+    v3.copy(s.local); v3.z+=s.off*e; s.model.localToWorld(v3); v3.project(camera);
+    s.el.style.transform='translate('+((v3.x+1)/2*innerWidth).toFixed(1)+'px,'+((1-v3.y)/2*innerHeight).toFixed(1)+'px)';
+  });
+}
+
+// Colour variants (KHR_materials_variants), names shown in our own words
+async function selectVariant(i){
+  if(!gltfRef)return; const parser=gltfRef.parser;
+  const jobs=[];
+  gltfRef.scene.traverse(o=>{
+    const ext=o.isMesh&&o.userData.gltfExtensions&&o.userData.gltfExtensions.KHR_materials_variants; if(!ext)return;
+    if(!o.userData.orig)o.userData.orig=o.material;
+    const map=ext.mappings.find(m=>m.variants.includes(i));
+    jobs.push(map?parser.getDependency('material',map.material).then(mat=>{o.material=mat;parser.assignFinalMaterial(o)}):Promise.resolve(o.material=o.userData.orig));
+  });
+  await Promise.all(jobs); brand(gltfRef.scene);
+}
+document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b));
+  document.getElementById('swname').textContent=b.dataset.name;
+  selectVariant(+b.dataset.v);
+  gsap.fromTo(watch.rotation,{y:watch.rotation.y-.6},{y:watch.rotation.y,duration:1.2,ease:'expo.out'});
+}));
+
+// Start pose + scroll choreography: front, side (pushers), back (engraved plate), dial with lume, front
+watch.rotation.set(-.3,.45,.06); rig.position.set(0,isMobile()?.45:0,0);
+const lume={v:0}, explode={v:0};
+const L=()=>isMobile()?0:-1.75, R=()=>isMobile()?0:1.5;
+const tl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:1.2}});
+tl.to(watch.rotation,{x:0,y:-Math.PI/2+.3,z:0,duration:1},0).to(rig.position,{x:L,y:isMobile()?1.05:0,duration:1},0)
+  .to(watch.rotation,{x:.35,y:-Math.PI+.55,z:-.1,duration:1},1).to(rig.position,{x:R,duration:1},1).to(camera.position,{z:10,duration:1},1)
+  .to(watch.rotation,{x:-.05,y:-Math.PI*2+.12,z:.04,duration:1},2).to(rig.position,{x:()=>isMobile()?0:-1.15,duration:1},2).to(camera.position,{z:isMobile()?7.2:5.4,duration:1},2)
+  .to(lume,{v:1,duration:.6},2.3).to(key,{intensity:.15,duration:.6},2.3).to(scene.environment?renderer:{},{toneMappingExposure:.45,duration:.6},2.3).to('.mesh',{opacity:.2,duration:.6},2.3)
+  .to(watch.rotation,{x:-.3,y:-Math.PI*2-.95,z:0,duration:1},3).to(rig.position,{x:()=>isMobile()?0:1.35,y:isMobile()?1.1:0,duration:1},3).to(camera.position,{z:isMobile()?11:10.5,duration:1},3)
+  .to(lume,{v:0,duration:.6},3).to(key,{intensity:1.4,duration:.6},3).to(renderer,{toneMappingExposure:1.1,duration:.6},3).to('.mesh',{opacity:1,duration:.6},3)
+  .to(explode,{v:1,duration:.7},3.2)
+  .to(explode,{v:0,duration:.5},4)
+  .to(watch.rotation,{x:-.2,y:-Math.PI*2,z:0,duration:1},4).to(rig.position,{x:()=>isMobile()?0:1.45,y:isMobile()?1.8:0,duration:1},4).to(camera.position,{z:isMobile()?8.4:7.8,duration:1},4);
+
+const dots=[...document.querySelectorAll('.hud span')];
+document.querySelectorAll('.panel').forEach((p,i)=>ScrollTrigger.create({trigger:p,start:'top center',end:'bottom center',onToggle:s=>s.isActive&&dots.forEach((d,j)=>d.classList.toggle('on',i===j))}));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.25});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const tilt={x:0,y:0};
+addEventListener('pointermove',e=>gsap.to(tilt,{x:(e.clientY/innerHeight-.5)*.25,y:(e.clientX/innerWidth-.5)*.35,duration:1.2,ease:'power3.out'}));
+
+// Set the time: pull the crown, then drag across the watch
+let setting=false, offsetMin=0, drag=null;
+const setbtn=document.getElementById('setbtn'), sethint=document.getElementById('sethint');
+setbtn.addEventListener('click',()=>{
+  setting=!setting; document.body.classList.toggle('setting',setting);
+  setbtn.classList.toggle('on',setting); sethint.classList.toggle('on',setting);
+  setbtn.firstChild.textContent=setting?'Back to live time ':'Set the time ';
+  if(!setting)gsap.to({o:offsetMin},{o:0,duration:1.2,ease:'expo.inOut',onUpdate(){offsetMin=this.targets()[0].o}});
+});
+canvas.addEventListener('pointerdown',e=>{if(!setting)return;drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;offsetMin+=((e.clientX-drag.x)-(e.clientY-drag.y))*.6;drag={x:e.clientX,y:e.clientY}});
+canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+
+// Lighting follows the viewer's time of day
+const hr=new Date().getHours();
+const mood=hr<6||hr>=20?{rim:0x6c8cff,k:.9,c:['#16264a','#0d2f3a','#251a48'],n:'night light'}:hr<11?{rim:0xffc89a,k:1.5,c:['#3a2a1e','#1f3a2e','#2e2440'],n:'morning light'}:hr<17?{rim:0xdfe8ff,k:1.6,c:['#1e3a5f','#123f33','#2b1f4a'],n:'daylight'}:{rim:0xff9e7a,k:1.3,c:['#40243a','#173a33','#2b1f4a'],n:'evening light'};
+rim.color.set(mood.rim); key.intensity=mood.k;
+document.querySelectorAll('.mesh i').forEach((el,i)=>el.style.background=mood.c[i]);
+
+// Live time. Hands turn about their local Y axis, which maps to the dial axis.
+const clk=document.getElementById('clk'), TAU=Math.PI*2;
+function tick(){
+  const d=new Date(Date.now()+offsetMin*60000), s=d.getSeconds()+d.getMilliseconds()/1000, m=d.getMinutes()+s/60, h=(d.getHours()%12)+m/60;
+  if(hands['Hand Seconds']){hands['Hand Seconds'].rotation.y=(s/60-.5)*TAU;hands['Hand Minutes'].rotation.y=(m-10)/60*TAU;hands['Hand Hours'].rotation.y=(h-10-10/60)/12*TAU}
+  if(faceMat)faceMat.emissiveIntensity=lume.v*1.6;
+  applyExplode();
+  rig.rotation.x=tilt.x; rig.rotation.y=tilt.y;
+  renderer.render(scene,camera);
+  clk.textContent=d.toLocaleTimeString('en-GB')+(Math.abs(offsetMin)>.5?' set by you':' local · '+mood.n);
+  requestAnimationFrame(tick);
+}
+tick();
+}catch(err){document.body.classList.add('no-gl');document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));window.__L&&__L(/webgl/i.test(err.message)?'3D is off in this browser. Showing a photo.':'MAIN '+err.message)}
+})();
+</script>
+</body>
+</html>
